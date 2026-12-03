@@ -67,8 +67,11 @@ impl Town {
 
     /// Returns human-readable town information.
     pub fn info(&self) -> String {
-        // FIX: Add pluralization and handle zero residents.
-        format!("{} has {} residents.", self.name, self.residents)
+        match self.residents {
+            0 => format!("{} has no residents.", self.name),
+            1 => format!("{} has 1 resident.", self.name),
+            n => format!("{} has {} residents.", self.name, n),
+        }
     }
 
     /// Returns the validated town name if it is valid.
