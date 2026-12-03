@@ -2,6 +2,7 @@ mod town;
 
 use town::Town;
 
+// this is main
 fn main() {
     let mut t = Town::new("Dresden", 556780).expect("invalid town values");
 
